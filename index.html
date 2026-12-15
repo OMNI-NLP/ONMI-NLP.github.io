@@ -80,17 +80,43 @@
         <footer>Thesis statement of the praxis</footer>
       </blockquote>
 
+      <p class="pipe-hint">Select a step to read its detail below.</p>
       <ol class="pipe" aria-label="The five stages of the framework">
-        <li class="step"><span class="step-n">1</span><b>Language ensemble</b><span>scores each comment as human or machine-written</span></li>
+        <li class="step is-key"><span class="step-n">1</span><b>Language ensemble</b><span>scores each comment as human or machine-written</span></li>
         <li class="step"><span class="step-n">2</span><b>Account score</b><span>the share of an account's comments that the ensemble flags</span></li>
         <li class="step"><span class="step-n">3</span><b>Training accounts</b><span>suspected bots and controls, taken from the two ends of that share</span></li>
         <li class="step"><span class="step-n">4</span><b>Behavioral features</b><span>posting rhythm, intervals, repetition, vocabulary and readability</span></li>
-        <li class="step is-key"><span class="step-n">5</span><b>Random forest</b><span>learns bot and human behavior from the training accounts</span></li>
+        <li class="step"><span class="step-n">5</span><b>Random forest</b><span>learns bot and human behavior from the training accounts</span></li>
       </ol>
 
-      <div class="deep" role="note" aria-label="Technical detail">
+      <div class="deep pipe-detail" id="pipe-detail" role="note" aria-label="Technical detail">
         <span class="level" aria-hidden="true"><span></span><span></span><span></span></span>
-        <p>The language ensemble averages logistic regression and two multilayer perceptrons over TF-IDF features and Sentence-BERT embeddings, trained on HC3, a public corpus of human and ChatGPT answers. The behavioral random forest was selected among three classifiers under 5-fold and 10-fold cross-validation and tested on held-out Reddit accounts that include bots of the B0tRank community registry. The full pipeline, from harvesting and validating Reddit data to evaluation, was built in Python with scikit-learn, XGBoost and Hugging Face Transformers, and the framework was deployed behind an interactive Gradio interface for reviewers.</p>
+        <div class="pd" data-step="1">
+          <p class="pd-head">Step 1 · Language ensemble</p>
+          <p>The language ensemble averages three probabilities: logistic regression and a multilayer perceptron over TF-IDF word features, and a second multilayer perceptron over Sentence-BERT embeddings. A comment is flagged as machine-written when the average is above 0.5. The ensemble was trained on HC3, a public corpus of human and ChatGPT answers, and tested on DAIGT V2, a set of essays that the ensemble never saw in training.</p>
+          <a class="pd-link" href="#step-1">Step 1 in the Method section</a>
+        </div>
+        <div class="pd" data-step="2">
+          <p class="pd-head">Step 2 · Account score</p>
+          <p>Every comment of an account is scored by the ensemble, and accounts with fewer than 50 comments are left out. The account score is the share of the account's comments that the ensemble flags as machine-written.</p>
+          <a class="pd-link" href="#step-2">Step 2 in the Method section</a>
+        </div>
+        <div class="pd" data-step="3">
+          <p class="pd-head">Step 3 · Training accounts</p>
+          <p>Accounts with 15% or more of their comments flagged become suspected bots, accounts with 1% or less become controls, and accounts in between are left out. The 15% limit is the average minimum flagged share that the ensemble produced for self-identified Reddit moderator bots.</p>
+          <a class="pd-link" href="#step-3">Step 3 in the Method section</a>
+        </div>
+        <div class="pd" data-step="4">
+          <p class="pd-head">Step 4 · Behavioral features</p>
+          <p>Twenty-six behavioral features are computed from public comments, posts and profile data, among them posting intervals, short and repeated comments, vocabulary diversity, readability and subreddit activity. Each feature is standardized and checked for multicollinearity, and each receives a cut-off from Youden's J statistic.</p>
+          <a class="pd-link" href="#step-4">Step 4 in the Method section</a>
+        </div>
+        <div class="pd" data-step="5">
+          <p class="pd-head">Step 5 · Random forest</p>
+          <p>A random forest of 300 trees learns from the 26 features, with the suspected bots and the controls as its two classes. The forest was selected among logistic regression, random forest and gradient boosting under 5-fold and 10-fold cross-validation, and tested on held-out Reddit accounts that include bots of the B0tRank community registry.</p>
+          <a class="pd-link" href="#step-5">Step 5 in the Method section</a>
+        </div>
+        <p class="pd-tools">The full pipeline, from harvesting and validating Reddit data to evaluation, was built in Python with scikit-learn, XGBoost and Hugging Face Transformers, and the framework was deployed behind an interactive Gradio interface for reviewers.</p>
       </div>
 
       <ul class="chips" aria-label="Type of work">
@@ -221,7 +247,7 @@
 
         <article class="chapter" id="result" data-scene="results" data-head="Result · Held-out test">
           <p class="eyebrow">Result</p>
-          <h3>The forest on 1,103 accounts it never saw</h3>
+          <h3>The results of the forest classifier on 1,103 previously unseen accounts</h3>
           <p>The fitted forest was tested on 1,103 Reddit accounts outside its training: 703 bots of the B0tRank community registry and 400 likely-human accounts. It called 670 of the 703 bots and 360 of the 400 likely humans correctly, for an accuracy of <b>0.934</b>, a precision of <b>0.944</b>, a recall of <b>0.953</b> and an AUC-ROC of <b>0.963</b>.</p>
           <div class="fig" data-scene="results"></div>
           <div class="deep" role="note" aria-label="Technical detail">
@@ -256,19 +282,20 @@
             <li>Leads cybersecurity program execution across three Naval Warfare Divisions and a separate classified program.</li>
             <li>Turns continuous-monitoring, vulnerability, compliance and incident data into quarterly executive metrics and briefings for senior military and civilian leadership.</li>
             <li>Serves on three Life-Cycle Configuration Control Boards with engineering, program-management and acquisition stakeholders.</li>
-            <li>Leads a development team applying NIST cybersecurity policy and cloud security controls; the program achieved its first Authority to Operate.</li>
+            <li>Leads a development team applying NIST cybersecurity policy and cloud security controls.</li>
           </ul>
         </div>
       </li>
       <li class="role">
         <span class="dot" aria-hidden="true"></span>
         <div class="card compact">
-          <p class="eyebrow">2012 – 2020</p>
+          <p class="eyebrow">2010 – 2020</p>
           <h3>Earlier roles</h3>
           <ul class="bullets">
             <li><b>Information System Security Officer</b>, Naval Research and Engineering Network · General Dynamics, 2019 – 2020</li>
             <li><b>Senior System Administrator</b>, enterprise backup and Linux · General Dynamics, Obsidian Global, Sagent Partners, 2015 – 2019</li>
             <li><b>Cybersecurity Engineer and Information Assurance Analyst</b> · Camber Corporation and Novonics Corporation, 2012 – 2015</li>
+            <li><b>Battalion Information Assurance Officer</b>, information assurance and network intrusion detection for a 1,000-Soldier battalion · Indiana National Guard, 38th Infantry Division, 2010 – 2019<br>Captain, United States Army, Retired</li>
           </ul>
         </div>
       </li>
