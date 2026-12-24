@@ -4,6 +4,7 @@ const SITE = {
   github: '',        // for example 'https://github.com/your-username'
   email: '',         // leave empty to show no email address on the site
   scholarspace: '',  // the GW ScholarSpace page of the praxis, for a second link beside ProQuest
+  arxiv: '',         // the arXiv page of the OMNI-A preprint (https://arxiv.org/abs/ and its identifier); empty hides the arXiv buttons
   cv: false,         // set to true after you upload your CV as cv.pdf next to index.html
 };
 
